@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cloud Monitoring</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script></head><body>
+<header class="top"><h1>Cloud Cost &amp; Autoscaling Dashboard</h1>
+<nav><a href="/" class="active">Cloud Monitoring</a><a href="/optimization">Cost Optimization</a></nav>
+<div class="mode"><span id="modeBadge" class="badge">...</span><button class="ghost" id="modeBtn">Switch mode</button></div></header>
+<main><div class="grid kpis">
+ <div class="kpi hero"><span>Instances running</span><b id="kRun">-</b></div>
+ <div class="kpi"><span>Total instances</span><b id="kTotal">-</b></div>
+ <div class="kpi"><span>Average CPU</span><b id="kCpu">-</b></div>
+ <div class="kpi"><span>Average memory</span><b id="kMem">-</b></div>
+</div>
+<section class="panel"><h2>EC2 instances</h2>
+ <div class="toolbar"><button id="refresh">Refresh now</button>
+ <span class="note" id="srcNote"></span><span class="note">Auto-refreshes every 15 s. Click a row to chart its CPU.</span></div>
+ <table><thead><tr><th>Name</th><th>Instance ID</th><th>Type</th><th>State</th><th>Zone</th><th>CPU</th><th>Memory</th></tr></thead>
+ <tbody id="instBody"><tr><td colspan="7">Loading instances...</td></tr></tbody></table></section>
+<div class="grid two">
+ <section class="panel"><h2>CPU and memory by instance</h2><canvas id="barChart"></canvas></section>
+ <section class="panel"><h2 id="trendTitle">CPU trend (last hour)</h2><canvas id="trendChart"></canvas></section>
+</div>
+<section class="panel"><h2>Monitoring history</h2>
+ <table><thead><tr><th>Time</th><th>Instance</th><th>CPU %</th><th>Memory %</th><th>Source</th></tr></thead>
+ <tbody id="histBody"><tr><td colspan="5">No readings yet.</td></tr></tbody></table></section>
+</main><div id="toast" class="toast"></div>
+<script src="{{ url_for('static', filename='js/monitoring.js') }}"></script></body></html>

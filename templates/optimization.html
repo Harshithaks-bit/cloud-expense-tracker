@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cost Optimization</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script></head><body>
+<header class="top"><h1>Cloud Cost &amp; Autoscaling Dashboard</h1>
+<nav><a href="/">Cloud Monitoring</a><a href="/optimization" class="active">Cost Optimization</a></nav>
+<div class="mode"><span id="modeBadge" class="badge">...</span><button class="ghost" id="modeBtn">Switch mode</button></div></header>
+<main><div class="grid kpis">
+ <div class="kpi"><span>Current monthly cost</span><b id="kCur">-</b></div>
+ <div class="kpi hero"><span>Potential monthly savings</span><b id="kSave">-</b></div>
+ <div class="kpi"><span>Optimised monthly cost</span><b id="kOpt">-</b></div>
+ <div class="kpi"><span>Projected annual savings</span><b id="kYear">-</b></div>
+</div>
+<div class="grid two">
+ <section class="panel"><h2>Monthly cost per instance</h2><canvas id="costChart"></canvas></section>
+ <section class="panel"><h2>Cost before and after optimization</h2><canvas id="saveChart"></canvas></section>
+</div>
+<section class="panel"><h2>Autoscaling recommendations</h2>
+ <div class="toolbar"><button class="ghost" id="refresh">Re-analyse</button>
+ <button class="ghost" id="reset">Reset simulation</button><span class="note" id="simNote"></span></div>
+ <table><thead><tr><th>Instance</th><th>Type</th><th>CPU</th><th>Memory</th><th>Recommendation</th><th>Target</th><th>Monthly saving</th><th>Reason</th><th></th></tr></thead>
+ <tbody id="recBody"><tr><td colspan="9">Analysing...</td></tr></tbody></table>
+ <p class="note">Rules: CPU &lt; 5% stop; CPU &lt; 30% and memory &lt; 60% scale down; CPU &gt; 75% or memory &gt; 85% scale up. Prices are approximate on-demand rates. A negative saving means extra cost.</p></section>
+<section class="panel"><h2>Optimization history</h2>
+ <table><thead><tr><th>Time</th><th>Instance</th><th>Action</th><th>From</th><th>To</th><th>Monthly change</th><th>Mode</th></tr></thead>
+ <tbody id="optBody"><tr><td colspan="7">No optimizations applied yet.</td></tr></tbody></table></section>
+</main><div id="toast" class="toast"></div>
+<script src="{{ url_for('static', filename='js/optimization.js') }}"></script></body></html>
